@@ -42,4 +42,12 @@ class View {
         $content = ($name . " est un animal de l'espèce " . $species);
         include_once 'squelette.php';
     }
+
+    public function prepareUnknownAnimalPage(){
+        $title = "Inconnu";
+        $content = "Animal inconnu";
+        include_once 'squelette.php';
+
+
+    }
 }

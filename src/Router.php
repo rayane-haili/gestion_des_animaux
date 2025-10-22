@@ -1,10 +1,11 @@
 <?php
-set_include_path("./src/view");
-include_once 'View.php';
+include_once 'view/View.php';
+include_once 'control/Controller.php';
 class Router {
     public function main() {
         $view = new View();
-        $view->prepareAnimalPage("Médor", "chien");
+        $controller = new Controller($view);
+        $controller->showInformation("albert");
         $view->render();
     }
 }
