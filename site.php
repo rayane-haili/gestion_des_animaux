@@ -7,6 +7,7 @@ set_include_path("./src");
 
 /* Inclusion des classes utilisées dans ce fichier */
 require_once("Router.php");
+require_once("PathInfoRouter.php");
 
 /*
  * Cette page est simplement le point d'arrivée de l'internaute
@@ -14,6 +15,7 @@ require_once("Router.php");
  * et de lancer son main.
  */
 $storage = new AnimalStorageStub();
-$router = new Router();
+//$router = new Router();
+$router = new PathInfoRouter();
 $router->main($storage);
 ?>

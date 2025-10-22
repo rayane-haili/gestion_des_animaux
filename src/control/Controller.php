@@ -11,6 +11,7 @@ class Controller {
     }
     public function showInformation($id) {
         if($this->storage->read($id) != null){
+            
             $this->view->prepareAnimalPage($this->storage->read($id));
 
         } else {
