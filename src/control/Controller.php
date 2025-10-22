@@ -20,4 +20,8 @@ class Controller {
         }
     }
 
+    public function showHomePage(){
+        $this->view->InitPage();
+    }
+
 }

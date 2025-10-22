@@ -38,16 +38,19 @@ class View {
     }
 
     public function prepareAnimalPage($name, $species){
-        $title = ("Page sur " . $name);
-        $content = ($name . " est un animal de l'espèce " . $species);
-        include_once 'squelette.php';
+        $this->title = ("Page sur " . $name);
+        $this->content = ($name . " est un animal de l'espèce " . $species);
     }
 
     public function prepareUnknownAnimalPage(){
-        $title = "Inconnu";
-        $content = "Animal inconnu";
-        include_once 'squelette.php';
+        $this->title = "Inconnu";
+        $this->content = "Animal inconnu";
 
 
+    }
+
+    public function InitPage(){
+        $this->title = "Page des animaux";
+        $this->content = "Entrer le nom de l'animal dans l'url";
     }
 }
