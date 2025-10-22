@@ -3,15 +3,15 @@ include_once "model/Animal.php";
 class Controller {
     private $view;
     private $animalsTab;
+    private $storage;
 
-    public function __construct($view){
+    public function __construct($view,$storage){
         $this->view = $view;
-        $this->animalsTab = array('medor' => new Animal("Médor","chien",5),'felix' => new Animal("Félix","chat",7),'denver' => new Animal("denver","dinosaure",700),);
+        $this->storage = $storage;
     }
     public function showInformation($id) {
-        if(key_exists($id,$this->animalsTab)){
-            $animal = $this->animalsTab[$id];
-            $this->view->prepareAnimalPage($animal);
+        if($this->storage->read($id) != null){
+            $this->view->prepareAnimalPage($this->storage->read($id));
 
         } else {
             $this->view->prepareUnknownAnimalPage();
@@ -23,7 +23,7 @@ class Controller {
     }
 
     public function showList() {
-        $this->view->prepareListPage($this->animalsTab);
+        $this->view->prepareListPage($this->storage);
     }
 
 }

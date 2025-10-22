@@ -56,10 +56,10 @@ class View {
         $this->content = "<p>Entrer le nom de l'animal dans l'url</p>";
     }
 
-    public function prepareListPage($animalTab){
+    public function prepareListPage($storage){
         $this->title = "Liste des animaux";
         $liste = "<ul>";
-        foreach($animalTab as $id => $animal){
+        foreach($storage->readAll() as $id => $animal){
             $name = $animal->getName();
             $url = $this->router->getAnimalURL($id);
             $liste .= "<li><a href=$url>$name</a></li>";

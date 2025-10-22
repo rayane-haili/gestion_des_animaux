@@ -13,6 +13,7 @@ require_once("Router.php");
  * sur notre site. On se contente de créer un routeur
  * et de lancer son main.
  */
+$storage = new AnimalStorageStub();
 $router = new Router();
-$router->main();
+$router->main($storage);
 ?>
