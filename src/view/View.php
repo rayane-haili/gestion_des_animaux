@@ -1,11 +1,13 @@
 <?php
-
+include_once "Router.php";
 class View {
     private $title;
     private $content;
-    public function __construct($title ="", $content=""){
-        $this->title = $title;
-        $this->content = $content;
+    private $router;
+    public function __construct($router){
+        $this->title = "";
+        $this->content = "";
+        $this->router = $router;
        
     }
 
@@ -39,18 +41,30 @@ class View {
 
     public function prepareAnimalPage($animal){
         $this->title = ("Page sur " . $animal->getName());
-        $this->content = ($animal->getName() . " est un animal de l'espèce  " . $animal->getSpecies() . " agé de  " . $animal->getAge() ." ans.");
+        $this->content = "<p>" . ($animal->getName() . " est un animal de l'espèce  " . $animal->getSpecies() . " agé de  " . $animal->getAge() ." ans.") ."</p>";
     }
 
     public function prepareUnknownAnimalPage(){
         $this->title = "Inconnu";
-        $this->content = "Animal inconnu";
+        $this->content = "<p>Animal inconnu</p>";
 
 
     }
 
     public function InitPage(){
         $this->title = "Page des animaux";
-        $this->content = "Entrer le nom de l'animal dans l'url";
+        $this->content = "<p>Entrer le nom de l'animal dans l'url</p>";
+    }
+
+    public function prepareListPage($animalTab){
+        $this->title = "Liste des animaux";
+        $liste = "<ul>";
+        foreach($animalTab as $id => $animal){
+            $name = $animal->getName();
+            $url = $this->router->getAnimalURL($id);
+            $liste .= "<li><a href=$url>$name</a></li>";
+        }
+        $liste .= "</ul>";
+        $this->content = $liste;
     }
 }

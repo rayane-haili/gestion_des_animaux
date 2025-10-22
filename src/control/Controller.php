@@ -22,4 +22,8 @@ class Controller {
         $this->view->InitPage();
     }
 
+    public function showList() {
+        $this->view->prepareListPage($this->animalsTab);
+    }
+
 }
