@@ -1,5 +1,5 @@
 <?php
-include_once "model/Animal.php";
+include_once "model/AnimalBuilder.php";
 class Controller {
     private $view;
     private $animalsTab;
@@ -32,31 +32,23 @@ class Controller {
     }
 
     public function createNewAnimal(){
-        $archive = array("nom"=>"","espece"=>"","age"=>"");
-        $error = "";
-        $this->view->prepareAnimalCreationPage($archive,$error);
+        $archive = array(AnimalBuilder::NAME_REF=>"",AnimalBuilder::SPECIES_REF=>"",AnimalBuilder::AGE_REF=>"");
+        $this->view->prepareAnimalCreationPage(new AnimalBuilder($archive));
         
     }
 
     public function saveNewAnimal(array $data){
-        $error = "";
-        if(empty($data["nom"])){
-           $error = "il manque le nom";
-           $this->view->prepareAnimalCreationPage($data,$error);
-        } else if(empty($data["espece"])){
-            $error .= " il manque l'espèce";
-            $this->view->prepareAnimalCreationPage($data,$error);
-        } else if(empty($data["age"])){
-            $error .= " il manque l'age";
-            $this->view->prepareAnimalCreationPage($data,$error);
-        } else if($data["age"] < 0){
-            $error .= "l'age doit être positif";
-            $this->view->prepareAnimalCreationPage($data,$error);
+        $animal = new AnimalBuilder($data);
+        if($animal->isValid()){
+             $this->view->prepareAnimalCreationPage($animal);
+             $buildAnimal = $animal->createAnimal();
+             $this->storage->create($buildAnimal);
+             $this->view->prepareAnimalPage($buildAnimal);
+
         } else {
-            $a = new Animal($data["nom"],$data["espece"],$data["age"]);
-            $this->storage->create($a);
-            $this->view->prepareAnimalPage($a);
+             $this->view->prepareAnimalCreationPage($animal);
         }
+        
         
         
     }

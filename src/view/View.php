@@ -1,6 +1,6 @@
 <?php
 include_once "Router.php";
-require_once "model/Animal.php";
+require_once "model/AnimalBuilder.php";
 class View {
     private $title;
     private $content;
@@ -83,26 +83,29 @@ class View {
         $this->content = '<pre>'.htmlspecialchars(var_export($variable, true)).'</pre>';
     }
 
-    public function prepareAnimalCreationPage($archive,$errors){
-        $nom = $archive["nom"];
-        $espece = $archive["espece"];
-        $age = $archive["age"];
+    public function prepareAnimalCreationPage($animal){
+        $archive = $animal->getData();
+        $errors = $animal->getErrors();
+        $nom = $archive[$animal::NAME_REF];
+        $espece = $archive[$animal::SPECIES_REF];
+        $age = $archive[$animal::AGE_REF];
         $this->title = "Nouvel Animal";
         $url = $this->router->getAnimalSaveURL();
         $this->content = <<<EOF
+              <p class="error">{$errors}</p>
               <form action={$url} method="POST">
                 <label>
-                     nom : <input name="nom" type="text" value={$nom}>
+                     nom : <input name="name" type="text" value={$nom}>
                 </label>
                 <label>
-                     espèce : <input name="espece" type="text" value={$espece}>
+                     espèce : <input name="species" type="text" value={$espece}>
                 </label>
                 <label>
                      age : <input name="age" type="text" value={$age}>
                 </label>
                 <input type="submit" value="Ajouter">
               </form>
-              <p>{$errors}</p>
+              
 
         EOF;
     }
