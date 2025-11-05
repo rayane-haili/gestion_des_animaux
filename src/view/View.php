@@ -5,10 +5,16 @@ class View {
     private $title;
     private $content;
     private $router;
+    private $animalsURL;
+    private $createURL;
+    private $indexURL;
     public function __construct($router){
         $this->title = "";
         $this->content = "";
         $this->router = $router;
+        $this->animalsURL = $this->router->getAnimalsURL();
+        $this->createURL = $this->router->getAnimalCreationURL();
+        $this->indexURL = $this->router->getIndexURL();
        
     }
 
@@ -72,5 +78,25 @@ class View {
     public function prepareDebugPage($variable) {
         $this->title = 'Debug';
         $this->content = '<pre>'.htmlspecialchars(var_export($variable, true)).'</pre>';
+    }
+
+    public function prepareAnimalCreationPage(){
+        $this->title = "Nouvel Animal";
+        $url = $this->router->getAnimalSaveURL();
+        $this->content = <<<EOF
+              <form action={$url} method="POST">
+                <label>
+                     nom : <input name="nom" type="text">
+                </label>
+                <label>
+                     espèce : <input name="espece" type="text">
+                </label>
+                <label>
+                     age : <input name="age" type="text">
+                </label>
+                <input type="submit" value="Ajouter">
+              </form>
+
+        EOF;
     }
 }

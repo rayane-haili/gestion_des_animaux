@@ -31,4 +31,17 @@ class Controller {
         $this->view->prepareDebugPage($variable);
     }
 
+    public function createNewAnimal(){
+        $this->view->prepareAnimalCreationPage();
+    }
+
+    public function saveNewAnimal(array $data){
+        $a = new Animal($data["nom"],$data["espece"],$data["age"]);
+        $this->storage->create($a);
+        $this->view->prepareAnimalPage($a);
+        //$this->view->prepareDebugPage($data);
+    }
+
+
+
 }

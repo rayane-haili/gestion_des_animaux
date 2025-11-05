@@ -14,7 +14,16 @@ class PathInfoRouter {
                 $controller->showList();
             } else if($id === "debug"){
                 $controller->showDebug($storage);
-            } else {
+            } else if($id === "nouveau"){
+                $controller->createNewAnimal();
+            } else if($id === "sauverNouveau"){
+                $controller->saveNewAnimal($_POST);
+            }
+            else if($id === ""){
+                $controller->showHomePage();
+
+            }
+            else {
                 $controller->showInformation($id);
             }
             
@@ -28,4 +37,23 @@ class PathInfoRouter {
     public function getAnimalURL($id){
         return $id;
     }
+
+    public function getAnimalCreationURL(){
+        return "/L3/exoMVCR/site.php/nouveau";
+    }
+
+    public function getAnimalsURL(){
+        return "/L3/exoMVCR/site.php/liste";
+    }
+
+    public function getAnimalSaveURL(){
+        return "/L3/exoMVCR/site.php/sauverNouveau";
+    }
+
+    public function getIndexURL(){
+        return "/L3/exoMVCR/site.php";
+
+    }
+
+
 }
