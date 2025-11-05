@@ -109,4 +109,9 @@ class View {
 
         EOF;
     }
+
+    public function displayAnimalCreationSuccess($id){
+        $url = $this->router->getAnimalURL($id);
+        $this->router->POSTredirect($url,"coucou");
+    }
 }

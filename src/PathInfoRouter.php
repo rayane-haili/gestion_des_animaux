@@ -35,7 +35,7 @@ class PathInfoRouter {
     }
 
     public function getAnimalURL($id){
-        return $id;
+        return "/L3/exoMVCR/site.php/" . $id;
     }
 
     public function getAnimalCreationURL(){
@@ -52,6 +52,13 @@ class PathInfoRouter {
 
     public function getIndexURL(){
         return "/L3/exoMVCR/site.php";
+
+    }
+
+    public function  POSTredirect($url, $feedback){
+        header("HTTP/1.1 303 See Other", true, 303);
+        header("Location: $url");
+        exit();
 
     }
 

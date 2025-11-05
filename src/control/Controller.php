@@ -42,8 +42,8 @@ class Controller {
         if($animal->isValid()){
              $this->view->prepareAnimalCreationPage($animal);
              $buildAnimal = $animal->createAnimal();
-             $this->storage->create($buildAnimal);
-             $this->view->prepareAnimalPage($buildAnimal);
+             $id = $this->storage->create($buildAnimal);
+             $this->view->displayAnimalCreationSuccess($id);
 
         } else {
              $this->view->prepareAnimalCreationPage($animal);
