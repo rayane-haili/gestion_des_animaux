@@ -1,5 +1,6 @@
 <?php
 include_once "Router.php";
+require_once "model/Animal.php";
 class View {
     private $title;
     private $content;
@@ -66,5 +67,10 @@ class View {
         }
         $liste .= "</ul>";
         $this->content = $liste;
+    }
+
+    public function prepareDebugPage($variable) {
+        $this->title = 'Debug';
+        $this->content = '<pre>'.htmlspecialchars(var_export($variable, true)).'</pre>';
     }
 }

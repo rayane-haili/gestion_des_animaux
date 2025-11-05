@@ -18,4 +18,16 @@ class AnimalStorageStub implements AnimalStorage {
         return $this->animalsTab;
     }
 
+    public function create(Animal $a){
+       throw new Exception("not useful here");
+    }
+    public function delete($id){
+       throw new Exception("not useful here");
+        
+    }
+    public function update($id, Animal $a){
+       throw new Exception("not useful here");
+
+    }
+
 }

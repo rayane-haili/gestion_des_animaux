@@ -12,6 +12,8 @@ class PathInfoRouter {
             $id = substr($id,-($offset));
             if($id === "liste"){
                 $controller->showList();
+            } else if($id === "debug"){
+                $controller->showDebug($storage);
             } else {
                 $controller->showInformation($id);
             }

@@ -27,4 +27,8 @@ class Controller {
         $this->view->prepareListPage($this->storage);
     }
 
+    public function showDebug($variable){
+        $this->view->prepareDebugPage($variable);
+    }
+
 }
