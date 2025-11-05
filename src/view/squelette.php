@@ -8,6 +8,7 @@ $html = <<<EOF
         <link rel="stylesheet" href="/L3/exoMVCR/skin/screen.css">
     </head>
     <body>
+        
         <nav class="menu">
           <ul>
             <li><a href="{$this->indexURL}">Acceuil</a></li>
@@ -15,6 +16,7 @@ $html = <<<EOF
             <li><a href="{$this->createURL}">Nouvel animal</a></li>
           </ul>
         </nav>
+        <h3 class="feedback">{$this->feedback}</h3>
         <h1>{$title}</h1>
         {$content}
     </body>

@@ -4,7 +4,8 @@ include_once 'control/Controller.php';
 include_once 'model/AnimalStorageStub.php';
 class PathInfoRouter {
     public function main($storage) {
-        $view = new View($this);
+        $view = new View($this,$_SESSION["feedback"]);
+        $_SESSION["feedback"] = "";
         $controller = new Controller($view,$storage);
         if(key_exists("PATH_INFO",$_SERVER)){
             $id = $_SERVER["PATH_INFO"];
@@ -56,6 +57,7 @@ class PathInfoRouter {
     }
 
     public function  POSTredirect($url, $feedback){
+        $_SESSION["feedback"] = $feedback;
         header("HTTP/1.1 303 See Other", true, 303);
         header("Location: $url");
         exit();

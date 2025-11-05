@@ -8,10 +8,12 @@ class View {
     private $animalsURL;
     private $createURL;
     private $indexURL;
-    public function __construct($router){
+    private $feedback;
+    public function __construct($router,$feedback){
         $this->title = "";
         $this->content = "";
         $this->router = $router;
+        $this->feedback = $feedback;
         $this->animalsURL = $this->router->getAnimalsURL();
         $this->createURL = $this->router->getAnimalCreationURL();
         $this->indexURL = $this->router->getIndexURL();
@@ -101,7 +103,7 @@ class View {
                      espèce : <input name="species" type="text" value={$espece}>
                 </label>
                 <label>
-                     age : <input name="age" type="text" value={$age}>
+                     age : <input name="age" type="number" value={$age}>
                 </label>
                 <input type="submit" value="Ajouter">
               </form>
@@ -112,6 +114,6 @@ class View {
 
     public function displayAnimalCreationSuccess($id){
         $url = $this->router->getAnimalURL($id);
-        $this->router->POSTredirect($url,"coucou");
+        $this->router->POSTredirect($url,"success");
     }
 }
