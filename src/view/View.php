@@ -47,8 +47,11 @@ class View {
     }
 
     public function prepareAnimalPage($animal){
-        $this->title = ("Page sur " . $animal->getName());
-        $this->content = "<p>" . ($animal->getName() . " est un animal de l'espèce  " . $animal->getSpecies() . " agé de  " . $animal->getAge() ." ans.") ."</p>";
+        $nom = htmlspecialchars($animal->getName());
+        $espece = htmlspecialchars($animal->getSpecies());
+        $age = $animal->getAge();
+        $this->title = ("Page sur " . $nom);
+        $this->content = "<p>" . ($nom . " est un animal de l'espèce  " . $espece . " agé de  " . $age ." ans.") ."</p>";
     }
 
     public function prepareUnknownAnimalPage(){
@@ -67,7 +70,7 @@ class View {
         $this->title = "Liste des animaux";
         $liste = "<ul>";
         foreach($storage->readAll() as $id => $animal){
-            $name = $animal->getName();
+            $name = htmlspecialchars($animal->getName());
             $url = $this->router->getAnimalURL($id);
             $liste .= "<li><a href=$url>$name</a></li>";
         }
@@ -80,22 +83,26 @@ class View {
         $this->content = '<pre>'.htmlspecialchars(var_export($variable, true)).'</pre>';
     }
 
-    public function prepareAnimalCreationPage(){
+    public function prepareAnimalCreationPage($archive,$errors){
+        $nom = $archive["nom"];
+        $espece = $archive["espece"];
+        $age = $archive["age"];
         $this->title = "Nouvel Animal";
         $url = $this->router->getAnimalSaveURL();
         $this->content = <<<EOF
               <form action={$url} method="POST">
                 <label>
-                     nom : <input name="nom" type="text">
+                     nom : <input name="nom" type="text" value={$nom}>
                 </label>
                 <label>
-                     espèce : <input name="espece" type="text">
+                     espèce : <input name="espece" type="text" value={$espece}>
                 </label>
                 <label>
-                     age : <input name="age" type="text">
+                     age : <input name="age" type="text" value={$age}>
                 </label>
                 <input type="submit" value="Ajouter">
               </form>
+              <p>{$errors}</p>
 
         EOF;
     }

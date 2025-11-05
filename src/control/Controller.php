@@ -32,14 +32,33 @@ class Controller {
     }
 
     public function createNewAnimal(){
-        $this->view->prepareAnimalCreationPage();
+        $archive = array("nom"=>"","espece"=>"","age"=>"");
+        $error = "";
+        $this->view->prepareAnimalCreationPage($archive,$error);
+        
     }
 
     public function saveNewAnimal(array $data){
-        $a = new Animal($data["nom"],$data["espece"],$data["age"]);
-        $this->storage->create($a);
-        $this->view->prepareAnimalPage($a);
-        //$this->view->prepareDebugPage($data);
+        $error = "";
+        if(empty($data["nom"])){
+           $error = "il manque le nom";
+           $this->view->prepareAnimalCreationPage($data,$error);
+        } else if(empty($data["espece"])){
+            $error .= " il manque l'espèce";
+            $this->view->prepareAnimalCreationPage($data,$error);
+        } else if(empty($data["age"])){
+            $error .= " il manque l'age";
+            $this->view->prepareAnimalCreationPage($data,$error);
+        } else if($data["age"] < 0){
+            $error .= "l'age doit être positif";
+            $this->view->prepareAnimalCreationPage($data,$error);
+        } else {
+            $a = new Animal($data["nom"],$data["espece"],$data["age"]);
+            $this->storage->create($a);
+            $this->view->prepareAnimalPage($a);
+        }
+        
+        
     }
 
 
