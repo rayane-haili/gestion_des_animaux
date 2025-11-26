@@ -10,7 +10,16 @@ class AnimalStorageMySQL implements AnimalStorage {
     }
 
     public function read($id){
-        throw new Exception("not yet implemented");
+        $requete = "SELECT name,species,age FROM animals WHERE id=:id;";
+        $donnees = $this->pdo->prepare($requete);
+        $donnees -> bindParam(":id",$id);
+        $isValid = $donnees->execute();
+        $animal = $donnees->fetch(PDO::FETCH_OBJ);
+        if($animal != false){
+            $a = new Animal($animal->name,$animal->species,$animal->age);
+            return $a;
+        }
+        return false;
     }
     public function readAll(){
         $requete = "SELECT * FROM animals;";
@@ -20,7 +29,7 @@ class AnimalStorageMySQL implements AnimalStorage {
             $animals = [];
             foreach($donnees as $animal){
                 $a = new Animal($animal->name,$animal->species,$animal->age);
-                $animals[] = $a;
+                $animals[$animal->id] = $a;
             }
             return $animals;
         }

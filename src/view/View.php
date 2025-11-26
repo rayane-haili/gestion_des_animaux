@@ -9,7 +9,7 @@ class View {
     private $createURL;
     private $indexURL;
     private $feedback;
-    public function __construct($router,$feedback){
+    public function __construct($router,$feedback=""){
         $this->title = "";
         $this->content = "";
         $this->router = $router;

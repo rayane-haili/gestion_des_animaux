@@ -4,7 +4,7 @@ include_once 'control/Controller.php';
 include_once 'model/AnimalStorageStub.php';
 class PathInfoRouter {
     public function main($storage) {
-        $view = new View($this,$_SESSION["feedback"]);
+        $view = key_exists('feedback',$_SESSION) ? new View($this,$_SESSION["feedback"]) : new View($this);
         $_SESSION["feedback"] = "";
         $controller = new Controller($view,$storage);
         if(key_exists("PATH_INFO",$_SERVER)){
