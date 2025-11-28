@@ -52,8 +52,10 @@ class View {
         $nom = htmlspecialchars($animal->getName());
         $espece = htmlspecialchars($animal->getSpecies());
         $age = $animal->getAge();
+        $path = $animal->getPath();
+        $imgUrl = $this->router->getImageURL().$path;
         $this->title = ("Page sur " . $nom);
-        $this->content = "<p>" . ($nom . " est un animal de l'espèce  " . $espece . " agé de  " . $age ." ans.") ."</p>";
+        $this->content = "<p>" . ($nom . " est un animal de l'espèce  " . $espece . " agé de  " . $age ." ans.") ."</p> <img src=".$imgUrl." alt='image' width=200 height=200 >";
     }
 
     public function prepareUnknownAnimalPage(){
@@ -95,7 +97,7 @@ class View {
         $url = $this->router->getAnimalSaveURL();
         $this->content = <<<EOF
               <p class="error">{$errors}</p>
-              <form action={$url} method="POST">
+              <form action={$url} enctype='multipart/form-data' method="POST">
                 <label>
                      nom : <input name="name" type="text" value={$nom}>
                 </label>
@@ -105,7 +107,14 @@ class View {
                 <label>
                      age : <input name="age" type="number" value={$age}>
                 </label>
+                <br> <br>
+
+                <label>
+                     Image : <input name="image" type="file">
+                </label>
+                <br> <br>
                 <input type="submit" value="Ajouter">
+
               </form>
               
 
@@ -115,5 +124,11 @@ class View {
     public function displayAnimalCreationSuccess($id){
         $url = $this->router->getAnimalURL($id);
         $this->router->POSTredirect($url,"success");
+    }
+
+    public function displayErrorUploadingImage($code){
+        $this->title = "Erreur de chargement de l'image";
+        $this->content = "<p>Code erreur : $code</p>";
+
     }
 }

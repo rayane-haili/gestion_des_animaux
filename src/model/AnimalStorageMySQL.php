@@ -10,13 +10,13 @@ class AnimalStorageMySQL implements AnimalStorage {
     }
 
     public function read($id){
-        $requete = "SELECT name,species,age FROM animals WHERE id=:id;";
+        $requete = "SELECT name,species,age,path FROM animals WHERE id=:id;";
         $donnees = $this->pdo->prepare($requete);
         $donnees -> bindParam(":id",$id);
         $isValid = $donnees->execute();
         $animal = $donnees->fetch(PDO::FETCH_OBJ);
         if($animal != false){
-            $a = new Animal($animal->name,$animal->species,$animal->age);
+            $a = new Animal($animal->name,$animal->species,$animal->age,$animal->path);
             return $a;
         }
         return false;
@@ -28,7 +28,7 @@ class AnimalStorageMySQL implements AnimalStorage {
             $donnees =  $resultat->fetchAll(PDO::FETCH_OBJ);
             $animals = [];
             foreach($donnees as $animal){
-                $a = new Animal($animal->name,$animal->species,$animal->age);
+                $a = new Animal($animal->name,$animal->species,$animal->age,$animal->path);
                 $animals[$animal->id] = $a;
             }
             return $animals;
@@ -37,11 +37,31 @@ class AnimalStorageMySQL implements AnimalStorage {
     }
     // méthode permettant de créer un animal
     public function create(Animal $a){
-        throw new Exception("not yet implemented");
+        $requete = "INSERT INTO animals (name, species,age,path) VALUES (:name, :species, :age, :path)";
+        $donnees = $this->pdo->prepare($requete);
+        $name = $a->getName();
+        $species = $a->getSpecies();
+        $age = $a->getAge();
+        $path = $a->getPath();
+        $donnees -> bindParam(":name",$name);
+        $donnees -> bindParam(":species",$species);
+        $donnees -> bindParam(":age",$age);
+        $donnees -> bindParam(":path",$path);
+        $donnees -> execute();
+        $id = $this->pdo->lastInsertId();
+        return $id;
+
     } 
     // supprimer un animal dans la bd retourne true si tout s'est bien passé
     public function delete($id){
-        throw new Exception("not yet implemented");
+        $requete = "DELETE FROM animals WHERE id=:id;";
+        $donnees = $this->pdo->prepare($requete);
+        $donnees -> bindParam(":id",$id);
+        $ok = $donnees -> execute();
+        if($ok){
+            return true;
+        }
+        return false;
     } 
     //method qui permet de modifier un animal dans la bd si tout s'est bien passé
     public function update($id, Animal $a){

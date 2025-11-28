@@ -37,20 +37,42 @@ class Controller {
         
     }
 
+    
+
     public function saveNewAnimal(array $data){
-        $animal = new AnimalBuilder($data);
-        if($animal->isValid()){
-             $this->view->prepareAnimalCreationPage($animal);
-             $buildAnimal = $animal->createAnimal();
-             $id = $this->storage->create($buildAnimal);
-             $this->view->displayAnimalCreationSuccess($id);
+        $buildAnimal = new AnimalBuilder($data);
+        if($buildAnimal->isValid()){
+
+            $this->view->prepareAnimalCreationPage($buildAnimal);
+            $path = $this->filePath($buildAnimal);
+            $animal = $buildAnimal->createAnimal();
+            $animal->setPath($path);
+            $id = $this->storage->create($animal);
+            $this->view->displayAnimalCreationSuccess($id);
 
         } else {
-             $this->view->prepareAnimalCreationPage($animal);
+             $this->view->prepareAnimalCreationPage($buildAnimal);
         }
         
         
         
+    }
+
+    public function filePath($a){
+        $extensions = [
+                        IMAGETYPE_PNG => ".png",
+                        IMAGETYPE_JPEG => ".jpg"
+                        
+                    ];
+        if($a->isValidFormat()){
+            $imageType = exif_imagetype($_FILES["image"]["tmp_name"]);
+            $ext = $extensions[$imageType];
+            $rand = random_int(0, 999999);
+            $fileName = "uploadedFile" . $rand . $ext;
+            $target = "/users/abdoulb231/www-dev/L3/exoMVCR/images/" . $fileName;
+            $ok = move_uploaded_file($_FILES["image"]["tmp_name"], $target);
+            return $fileName;
+        }
     }
 
 

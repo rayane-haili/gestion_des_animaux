@@ -27,6 +27,7 @@ CREATE TABLE `animals` (
   `name` varchar(255) DEFAULT NULL,
   `species` varchar(255) DEFAULT NULL,
   `age` int(11) DEFAULT NULL,
+  `path` varchar(255) DEFAULT NULL,       -- chemin vers l'image ajouté
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -37,7 +38,10 @@ CREATE TABLE `animals` (
 
 LOCK TABLES `animals` WRITE;
 /*!40000 ALTER TABLE `animals` DISABLE KEYS */;
-INSERT INTO `animals` VALUES (1,'Médor','chien',4),(2,'Félix','chat',97),(3,'Denver','dinosaure',65000000);
+INSERT INTO `animals` (`id`,`name`,`species`,`age`,`path`) VALUES
+(1,'Médor','chien',4,'1.jpg'),
+(2,'Félix','chat',97,'2.jpg'),
+(3,'Denver','dinosaure',65000000,'3.jpeg');
 /*!40000 ALTER TABLE `animals` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

@@ -56,6 +56,10 @@ class PathInfoRouter {
 
     }
 
+    public function getImageURL(){
+        return "/L3/exoMVCR/images/";
+    }
+
     public function  POSTredirect($url, $feedback){
         $_SESSION["feedback"] = $feedback;
         header("HTTP/1.1 303 See Other", true, 303);
