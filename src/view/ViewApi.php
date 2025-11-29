@@ -27,7 +27,6 @@ class ViewApi extends View{
         $nom =  htmlspecialchars($animal->getName(), ENT_QUOTES, 'UTF-8');
         $espece = htmlspecialchars($animal->getSpecies(), ENT_QUOTES, 'UTF-8');
         $age = $animal->getAge();
-        $this->title = ("Page sur " . $nom);
         $tab = [
             "nom" => $nom,
             "espece" => $espece,
