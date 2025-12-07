@@ -7,6 +7,7 @@ class ViewApi extends View{
     }
 
     public function render() {
+        header('Access-Control-Allow-Origin: *');
         header('Content-Type: application/json');
         echo $this->content;
     }
