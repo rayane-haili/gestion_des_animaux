@@ -36,28 +36,28 @@ class PathInfoRouter {
     }
 
     public function getAnimalURL($id){
-        return "/L3/exoMVCR/site.php/" . $id;
+        return "/L3/groupe-35/site.php/" . $id;
     }
 
     public function getAnimalCreationURL(){
-        return "/L3/exoMVCR/site.php/nouveau";
+        return "/L3/groupe-35/site.php/nouveau";
     }
 
     public function getAnimalsURL(){
-        return "/L3/exoMVCR/site.php/liste";
+        return "/L3/groupe-35/site.php/liste";
     }
 
     public function getAnimalSaveURL(){
-        return "/L3/exoMVCR/site.php/sauverNouveau";
+        return "/L3/groupe-35/site.php/sauverNouveau";
     }
 
     public function getIndexURL(){
-        return "/L3/exoMVCR/site.php";
+        return "/L3/groupe-35/site.php";
 
     }
 
     public function getImageURL(){
-        return "/L3/exoMVCR/images/";
+        return "/L3/groupe-35/images/";
     }
 
     public function  POSTredirect($url, $feedback){

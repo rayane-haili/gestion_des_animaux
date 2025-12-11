@@ -99,13 +99,13 @@ class View {
               <p class="error">{$errors}</p>
               <form action={$url} enctype='multipart/form-data' method="POST">
                 <label>
-                     nom : <input name="name" type="text" value={$nom}>
+                     nom : <input name="name" type="text" value="{$nom}">
                 </label>
                 <label>
-                     espèce : <input name="species" type="text" value={$espece}>
+                     espèce : <input name="species" type="text" value="{$espece}">
                 </label>
                 <label>
-                     age : <input name="age" type="number" value={$age}>
+                     age : <input name="age" type="number" value="{$age}">
                 </label>
                 <br> <br>
 

@@ -69,7 +69,7 @@ class Controller {
             $ext = $extensions[$imageType];
             $rand = random_int(0, 999999);
             $fileName = "uploadedFile" . $rand . $ext;
-            $target = "/users/abdoulb231/www-dev/L3/exoMVCR/images/" . $fileName;
+            $target = "/users/abdoulb231/www-dev/L3/groupe-35/images/" . $fileName;
             $ok = move_uploaded_file($_FILES["image"]["tmp_name"], $target);
             return $fileName;
         }
